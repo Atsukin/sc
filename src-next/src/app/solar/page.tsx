@@ -22,6 +22,7 @@ import {
   MIYAGI_SUBSIDY_ROWS,
   MIYAGI_SUBSIDY_SOURCES,
 } from './natori/content';
+import { SOLAR_ARTICLES } from './articles';
 
 // /solar/ ハブ。設計は docs/seo/site-structure-solar.md §3-1（最小構成）。見た目は docs/design/solar-natori-design-plan.md に合わせる。
 // 施工事例（/solar/works/）と FAQ 抜粋（/solar/faq/）の節は、各ページの公開後に追加する。
@@ -189,7 +190,20 @@ export default function SolarHubPage() {
           </Copy>
         </LpSection>
 
-        <LpSection id="reason" title="株式会社SCが選ばれる理由">
+        <LpSection id="articles" title="太陽光発電・蓄電池の解説">
+          <ul className="max-w-copy border-t border-ink">
+            {SOLAR_ARTICLES.map((article) => (
+              <li key={article.path} className="border-b border-body/30 py-5">
+                <Link href={article.path} className="text-[19px] font-bold text-cell underline underline-offset-4">
+                  {article.name}
+                </Link>
+                <p className="mt-2">{article.description}</p>
+              </li>
+            ))}
+          </ul>
+        </LpSection>
+
+        <LpSection id="reason" title="株式会社SCが選ばれる理由" tone="sky">
           <dl className="max-w-copy border-t border-ink">
             <div className="border-b border-body/30 py-5">
               <dt className="font-bold text-ink">名取市に本社</dt>
@@ -207,7 +221,7 @@ export default function SolarHubPage() {
           </dl>
         </LpSection>
 
-        <LpSection id="flow" title="ご相談の流れ" tone="sky">
+        <LpSection id="flow" title="ご相談の流れ">
           <FlowSteps steps={FLOW} label="ご相談の流れ" />
         </LpSection>
 

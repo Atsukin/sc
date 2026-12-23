@@ -51,6 +51,37 @@ export function serviceNode({
   };
 }
 
+/** 解説記事（/solar/blackout/ など）。設計は site-structure-solar.md §5-5。日付は YYYY-MM-DD */
+export function articleNode({
+  path,
+  headline,
+  description,
+  datePublished,
+  dateModified,
+  image,
+}: {
+  path: `/${string}`;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  image?: string;
+}): Node {
+  return {
+    '@type': 'Article',
+    headline,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    datePublished: `${datePublished}T00:00:00+09:00`,
+    dateModified: `${dateModified}T00:00:00+09:00`,
+    ...(image ? { image: absoluteUrl(image) } : {}),
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    inLanguage: 'ja',
+  };
+}
+
 /**
  * LocalBusiness。本来は layout.tsx に1回だけ置き、各ページは @id で参照する。
  * layout に入るまでの暫定として /solar/ 配下のページに入れている。layout に入ったら各ページから外すこと。

@@ -15,6 +15,10 @@ export const PUBLIC_PAGES: PublicPage[] = [
   { path: '/service/', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/solar/', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/solar/natori/', changeFrequency: 'weekly', priority: 0.8 },
+  // 解説記事（src/app/solar/articles.ts の SOLAR_ARTICLES と同じ並び）
+  { path: '/solar/blackout/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/solar/retrofit/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/solar/estimate/', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/greeting/', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/company/', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/contact/', changeFrequency: 'yearly', priority: 0.7 },
