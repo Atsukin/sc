@@ -14,16 +14,15 @@ import LpViewTracker from '@/components/lp/LpViewTracker';
 import SourceNote from '@/components/lp/SourceNote';
 import { absoluteUrl, articleNode, breadcrumbNode, faqNode, graph, localBusinessNode } from '@/components/lp/structuredData';
 import type { Faq, Source } from '@/components/lp/types';
-import { SOLAR_ARTICLES, articleBreadcrumbs, findArticle } from '../articles';
-import { IMAGES } from '../natori/content';
+import { COLUMN_PATH, SOLAR_ARTICLES, articleBreadcrumbs, findArticle } from '../articles';
 
 // 停電・災害対策の解説記事。設計は docs/seo/site-structure-solar.md §3-5（キーワード N8・G4）。
 // 停電の規模の数値は、下の SOURCES の一次資料で確認したものだけを載せる。
 
 const ARTICLE = findArticle('/solar/blackout/');
 const PATH = ARTICLE.path;
-const PUBLISHED = '2026-12-23';
-const MODIFIED = '2026-12-23';
+const PUBLISHED = ARTICLE.published;
+const MODIFIED = ARTICLE.modified;
 /** 出典を確認した日 */
 const CHECKED_AT = '2026-12-23';
 
@@ -102,7 +101,7 @@ export default function SolarBlackoutPage() {
       description: DESCRIPTION,
       datePublished: PUBLISHED,
       dateModified: MODIFIED,
-      image: IMAGES.blackout.src,
+      image: ARTICLE.image.src,
     }),
     faqNode(FAQS),
     // layout.tsx に LocalBusiness が入るまでの暫定
@@ -127,7 +126,7 @@ export default function SolarBlackoutPage() {
               <ArticleDates published={PUBLISHED} modified={MODIFIED} />
             </div>
           }
-          image={IMAGES.blackout}
+          image={ARTICLE.image}
         />
 
         <LpSection id="history" title="宮城で起きた大規模な停電" tone="sky">
@@ -259,7 +258,10 @@ export default function SolarBlackoutPage() {
               ...SOLAR_ARTICLES.filter((a) => a.path !== PATH),
             ]}
           />
-          <p className="max-w-copy">
+          <p className="flex max-w-copy flex-wrap gap-x-6 gap-y-2">
+            <Link href={COLUMN_PATH} className="font-bold text-cell underline underline-offset-4">
+              コラム一覧へ
+            </Link>
             <Link href="/solar/" className="font-bold text-cell underline underline-offset-4">
               太陽光発電・蓄電池のトップへ
             </Link>

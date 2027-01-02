@@ -14,7 +14,7 @@ import LpViewTracker from '@/components/lp/LpViewTracker';
 import SourceNote from '@/components/lp/SourceNote';
 import { absoluteUrl, articleNode, breadcrumbNode, faqNode, graph, localBusinessNode } from '@/components/lp/structuredData';
 import type { Faq, Source } from '@/components/lp/types';
-import { SOLAR_ARTICLES, articleBreadcrumbs, findArticle } from '../articles';
+import { COLUMN_PATH, SOLAR_ARTICLES, articleBreadcrumbs, findArticle } from '../articles';
 
 // 見積もり・訪問販売の注意点の解説記事。名取LPのお悩み「訪問販売で受け取った見積もりが妥当なのか判断できない」の受け皿。
 // 相談件数・クーリング・オフの記述は国民生活センターの報道発表資料（下の SOURCES）による。
@@ -22,8 +22,8 @@ import { SOLAR_ARTICLES, articleBreadcrumbs, findArticle } from '../articles';
 
 const ARTICLE = findArticle('/solar/estimate/');
 const PATH = ARTICLE.path;
-const PUBLISHED = '2026-12-23';
-const MODIFIED = '2026-12-23';
+const PUBLISHED = ARTICLE.published;
+const MODIFIED = ARTICLE.modified;
 /** 出典を確認した日 */
 const CHECKED_AT = '2026-12-23';
 
@@ -89,12 +89,6 @@ export const metadata: Metadata = {
   },
 };
 
-const IMAGE = {
-  // フリー素材（docs/assets/image-credits.md）
-  src: '/images/solar/calculator.webp',
-  alt: '電卓で計算しながら書類を確認する様子（イメージ）',
-};
-
 export default function SolarEstimatePage() {
   const jsonLd = graph([
     breadcrumbNode(BREADCRUMBS),
@@ -104,7 +98,7 @@ export default function SolarEstimatePage() {
       description: DESCRIPTION,
       datePublished: PUBLISHED,
       dateModified: MODIFIED,
-      image: IMAGE.src,
+      image: ARTICLE.image.src,
     }),
     faqNode(FAQS),
     // layout.tsx に LocalBusiness が入るまでの暫定
@@ -129,7 +123,7 @@ export default function SolarEstimatePage() {
               <ArticleDates published={PUBLISHED} modified={MODIFIED} />
             </div>
           }
-          image={IMAGE}
+          image={ARTICLE.image}
           imagePosition="50% 50%"
         />
 
@@ -224,7 +218,10 @@ export default function SolarEstimatePage() {
               ...SOLAR_ARTICLES.filter((a) => a.path !== PATH),
             ]}
           />
-          <p className="max-w-copy">
+          <p className="flex max-w-copy flex-wrap gap-x-6 gap-y-2">
+            <Link href={COLUMN_PATH} className="font-bold text-cell underline underline-offset-4">
+              コラム一覧へ
+            </Link>
             <Link href="/solar/" className="font-bold text-cell underline underline-offset-4">
               太陽光発電・蓄電池のトップへ
             </Link>

@@ -14,7 +14,7 @@ import LpViewTracker from '@/components/lp/LpViewTracker';
 import SourceNote from '@/components/lp/SourceNote';
 import { absoluteUrl, articleNode, breadcrumbNode, faqNode, graph, localBusinessNode } from '@/components/lp/structuredData';
 import type { Faq, Source } from '@/components/lp/types';
-import { SOLAR_ARTICLES, articleBreadcrumbs, findArticle } from '../articles';
+import { COLUMN_PATH, SOLAR_ARTICLES, articleBreadcrumbs, findArticle } from '../articles';
 import { CHECKED_AT as NATORI_CHECKED_AT, NATORI_SUBSIDY_SOURCES } from '../natori/content';
 
 // 卒FIT・蓄電池の後付けの解説記事。キーワード G5（蓄電池 後付け 宮城 / 卒FIT 蓄電池）。
@@ -22,8 +22,8 @@ import { CHECKED_AT as NATORI_CHECKED_AT, NATORI_SUBSIDY_SOURCES } from '../nato
 
 const ARTICLE = findArticle('/solar/retrofit/');
 const PATH = ARTICLE.path;
-const PUBLISHED = '2026-12-23';
-const MODIFIED = '2026-12-23';
+const PUBLISHED = ARTICLE.published;
+const MODIFIED = ARTICLE.modified;
 /** 出典（資源エネルギー庁・国民生活センター）を確認した日 */
 const CHECKED_AT = '2026-12-23';
 
@@ -86,12 +86,6 @@ export const metadata: Metadata = {
   },
 };
 
-const IMAGE = {
-  // フリー素材（docs/assets/image-credits.md）。施工事例・当社施工とは書かない
-  src: '/images/solar/battery-system.webp',
-  alt: '壁に取り付けられた太陽光発電と蓄電池の機器（イメージ）',
-};
-
 export default function SolarRetrofitPage() {
   const jsonLd = graph([
     breadcrumbNode(BREADCRUMBS),
@@ -101,7 +95,7 @@ export default function SolarRetrofitPage() {
       description: DESCRIPTION,
       datePublished: PUBLISHED,
       dateModified: MODIFIED,
-      image: IMAGE.src,
+      image: ARTICLE.image.src,
     }),
     faqNode(FAQS),
     // layout.tsx に LocalBusiness が入るまでの暫定
@@ -126,7 +120,7 @@ export default function SolarRetrofitPage() {
               <ArticleDates published={PUBLISHED} modified={MODIFIED} />
             </div>
           }
-          image={IMAGE}
+          image={ARTICLE.image}
           imagePosition="50% 50%"
         />
 
@@ -251,7 +245,10 @@ export default function SolarRetrofitPage() {
               ...SOLAR_ARTICLES.filter((a) => a.path !== PATH),
             ]}
           />
-          <p className="max-w-copy">
+          <p className="flex max-w-copy flex-wrap gap-x-6 gap-y-2">
+            <Link href={COLUMN_PATH} className="font-bold text-cell underline underline-offset-4">
+              コラム一覧へ
+            </Link>
             <Link href="/solar/" className="font-bold text-cell underline underline-offset-4">
               太陽光発電・蓄電池のトップへ
             </Link>

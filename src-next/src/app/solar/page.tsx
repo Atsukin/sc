@@ -22,7 +22,7 @@ import {
   MIYAGI_SUBSIDY_ROWS,
   MIYAGI_SUBSIDY_SOURCES,
 } from './natori/content';
-import { SOLAR_ARTICLES } from './articles';
+import { COLUMN_PATH, SOLAR_ARTICLES } from './articles';
 
 // /solar/ ハブ。設計は docs/seo/site-structure-solar.md §3-1（最小構成）。見た目は docs/design/solar-natori-design-plan.md に合わせる。
 // 施工事例（/solar/works/）と FAQ 抜粋（/solar/faq/）の節は、各ページの公開後に追加する。
@@ -201,6 +201,11 @@ export default function SolarHubPage() {
               </li>
             ))}
           </ul>
+          <p className="max-w-copy">
+            <Link href={COLUMN_PATH} className="font-bold text-cell underline underline-offset-4">
+              コラムの一覧を見る
+            </Link>
+          </p>
         </LpSection>
 
         <LpSection id="reason" title="株式会社SCが選ばれる理由" tone="sky">
