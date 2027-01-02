@@ -16,6 +16,8 @@
 - [ ] 写真はフリー素材のイメージ（`docs/assets/image-credits.md`）。差し替える場合は各 page.tsx の画像を変える
 
 ## 公開（Xserver）
+- [ ] **このブランチだけで作った `out/` は上げない。** main に NEWS の変更（`5b1a38b` 年末年始のお知らせ、`800cbbd` NEWS の統合）が入っており、このブランチにはない。Xserver は `out/` を丸ごと上げるため、main を取り込んでからビルドしないとお知らせが消える（衝突はないことを `git merge-tree` で確認済み）
+- [ ] ハブ `/solar/` と名取LPの期限の表示は、ビルドした日付で出し分けている。上げる当日にビルドし直す
 - [ ] `src-next/` で `npm run build:xserver` → `out/` をアップロード（`out/solar/blackout/` `retrofit/` `estimate/`、更新された `out/solar/index.html`、`out/sitemap.xml`、`out/_next/`）。サーバーの `api/contact.php` は消さない
 - [ ] 公開後、Search Console で3本の URL の登録をリクエストし、sitemap を再送信する
 
