@@ -15,11 +15,12 @@
 - [ ] `/solar/estimate/` の CTA：他社の見積もりの確認を相談として受けるか（`TODO(要確認)`。受けるなら文言を足す）
 - [ ] 写真はフリー素材のイメージ（`docs/assets/image-credits.md`）。差し替える場合は各 page.tsx の画像を変える
 
-## 公開（Xserver）
-- [ ] **このブランチだけで作った `out/` は上げない。** main に NEWS の変更（`5b1a38b` 年末年始のお知らせ、`800cbbd` NEWS の統合）が入っており、このブランチにはない。Xserver は `out/` を丸ごと上げるため、main を取り込んでからビルドしないとお知らせが消える（衝突はないことを `git merge-tree` で確認済み）
-- [ ] ハブ `/solar/` と名取LPの期限の表示は、ビルドした日付で出し分けている。上げる当日にビルドし直す
-- [ ] `src-next/` で `npm run build:xserver` → `out/` をアップロード（`out/solar/blackout/` `retrofit/` `estimate/`、更新された `out/solar/index.html`、`out/sitemap.xml`、`out/_next/`）。サーバーの `api/contact.php` は消さない
+## 公開（Vercel）
+本番の sc-14.net は Vercel で配信している（2027-01-02 にレスポンスヘッダー `server: Vercel` を確認）。main に入れて push すると自動でデプロイされる。`out/` のアップロード（`npm run build:xserver`）は不要。
+- [ ] このブランチを main にマージして push する。main 側の NEWS の変更（`5b1a38b`・`800cbbd`）とは衝突しない（`git merge-tree` で確認済み）
+- [ ] デプロイ後、`https://sc-14.net/solar/blackout/` `retrofit/` `estimate/` が 200 で開き、`/sitemap.xml` に3本が入っていることを確認する
 - [ ] 公開後、Search Console で3本の URL の登録をリクエストし、sitemap を再送信する
+- ハブ `/solar/` の期限の帯は Vercel では1日1回の再生成（`revalidate`）で自動で切り替わる
 
 ## 公開後の見直し
 - [ ] 2027年3〜5月：令和9年度の名取市・宮城県の補助金が公表されたら `/solar/retrofit/#subsidy` を書き換え、`MODIFIED` を更新する
